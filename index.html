@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadsNZ — your own quote page, and an AI that answers it</title>
+<meta name="description" content="LeadsNZ builds NZ trades a quote page where customers ask for a quote — and the details land straight on your phone. 14 days free.">
+<style>
+  :root{
+    --navy:#0c1b2a; --navy2:#122739; --ink:#101820; --muted:#5a6a78;
+    --orange:#ff6a3d; --orange-d:#e85528; --cream:#f6f3ee; --line:#e4ded5; --white:#fff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:15px 26px;border-radius:999px;border:0;cursor:pointer}
+  .btn:hover{background:var(--orange-d)}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(12,27,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-weight:900;font-size:21px;color:#fff;letter-spacing:-.01em;text-decoration:none}
+  .logo span{color:var(--orange)}
+  .nav a.link{display:none;color:rgba(255,255,255,.8);text-decoration:none;font-size:15px}
+  @media(min-width:860px){.nav a.link{display:inline}}
+  .nav .btn{padding:10px 20px;font-size:14px}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,#0c1b2a 0%,#122739 100%);color:#fff;padding:76px 0 86px;position:relative;overflow:hidden}
+  .hero .grid{display:grid;gap:48px;align-items:center}
+  @media(min-width:940px){.hero .grid{grid-template-columns:1.1fr .9fr}}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);margin:18px 0 20px}
+  .hero p.sub{font-size:clamp(17px,1.8vw,21px);color:rgba(255,255,255,.78);max-width:560px;margin-bottom:30px}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero .note{margin-top:22px;font-size:14px;color:rgba(255,255,255,.55)}
+  .hero .note b{color:#fff;font-weight:600}
+
+  /* phone mock */
+  .phone{width:min(340px,84vw);margin:0 auto;background:#0a141f;border-radius:38px;border:1px solid rgba(255,255,255,.14);padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+  .phone .screen{background:#fff;border-radius:26px;overflow:hidden;color:var(--ink)}
+  .phone .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0c1b2a;color:#fff;font-size:12px;font-weight:600}
+  .phone .bar span{opacity:.6}
+  .phone .body{padding:16px}
+  .phone .tag{display:inline-block;background:#e9f7ee;color:#12703a;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .phone h4{margin:0 0 4px;font-size:17px}
+  .phone .msg{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .phone .row{display:flex;gap:8px;margin-top:8px}
+  .phone .row div{flex:1;background:var(--cream);border-radius:10px;padding:9px 11px;font-size:12px}
+  .phone .row b{display:block;font-size:12px}
+  .phone .reply{margin-top:14px;background:#0c1b2a;color:#fff;border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:12.5px;line-height:1.45}
+  .phone .reply b{color:#7fe0a3}
+
+  /* stats strip */
+  .strip{background:var(--cream);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;gap:18px;padding:22px 24px;grid-template-columns:1fr}
+  @media(min-width:780px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
+  .strip div{font-size:15px;font-weight:600}
+  .strip span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+
+  section{padding:82px 0}
+  .sec-head{max-width:720px;margin-bottom:42px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,42px);margin:12px 0 14px}
+  .sec-head p{color:var(--muted);font-size:18px}
+
+  /* steps */
+  .steps{display:grid;gap:20px}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .step .num{width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px;margin-bottom:16px}
+  .step h3{font-size:21px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15.5px}
+
+  /* benefits */
+  .benefits{background:var(--navy);color:#fff}
+  .benefits .sec-head p{color:rgba(255,255,255,.68)}
+  .b-grid{display:grid;gap:18px}
+  @media(min-width:760px){.b-grid{grid-template-columns:repeat(2,1fr)}}
+  .b-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px}
+  .b-card h3{font-size:20px;margin-bottom:8px}
+  .b-card p{color:rgba(255,255,255,.7);font-size:15.5px}
+
+  /* pricing */
+  .price-grid{display:grid;gap:20px;align-items:stretch}
+  @media(min-width:900px){.price-grid{grid-template-columns:repeat(3,1fr)}}
+  .price{border:1px solid var(--line);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;background:#fff}
+  .price.pop{border:2px solid var(--orange);position:relative;box-shadow:0 24px 50px rgba(12,27,42,.12)}
+  .price .badge{position:absolute;top:-13px;left:26px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .price h3{font-size:20px;margin-bottom:6px}
+  .price .amount{font-size:40px;font-weight:900;letter-spacing:-.03em;margin:6px 0 4px}
+  .price .amount small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .price p.desc{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+  .price ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px;font-size:15px}
+  .price li{padding-left:24px;position:relative}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+  .price .foot{margin-top:auto;font-size:13px;color:var(--muted)}
+
+  /* faq */
+  .faq{background:var(--cream)}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px}
+  summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--orange);font-weight:800;font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;color:var(--muted)}
+
+  /* form */
+  .cta-sec{background:linear-gradient(180deg,#0c1b2a,#173046);color:#fff}
+  .cta-grid{display:grid;gap:44px}
+  @media(min-width:900px){.cta-grid{grid-template-columns:1fr 1fr;align-items:center}}
+  .cta-sec h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:16px}
+  .cta-sec p.lead{color:rgba(255,255,255,.75);font-size:18px;margin-bottom:22px}
+  .cta-sec ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:rgba(255,255,255,.82);font-size:16px}
+  .cta-sec li{padding-left:26px;position:relative}
+  .cta-sec li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+  form{background:#fff;color:var(--ink);border-radius:20px;padding:28px}
+  form h3{font-size:21px;margin-bottom:4px}
+  form p.f-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .f-row{display:grid;gap:12px;margin-bottom:12px}
+  @media(min-width:600px){.f-row.two{grid-template-columns:1fr 1fr}}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d9d3ca;border-radius:11px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+  form button{width:100%;margin-top:6px}
+  .f-fine{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+
+  footer{background:#08131e;color:rgba(255,255,255,.6);padding:34px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  footer a{color:rgba(255,255,255,.8);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Leads<span>NZ</span></a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#pricing">Pricing</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn" href="#signup">Get a free page</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">For NZ plumbers, sparkies, roofers, painters &amp; builders</div>
+      <h1>Get quote requests straight to your phone, even when you're on the tools.</h1>
+      <p class="sub">LeadsNZ builds you a quote page — a simple page where customers tell you about the job and ask for a quote. The details land in your inbox and on your phone in seconds. Add the AI and it replies for you, then chases the ones who go quiet.</p>
+      <div class="cta">
+        <a class="btn" href="#signup">Try LeadsNZ free for 14 days</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="note"><b>14 days free</b> · No contract · Built in a day · <b>No card needed</b> to start</p>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar"><span>9:14</span> Leads<span style="color:#ff6a3d;opacity:1">NZ</span> <span>5G</span></div>
+        <div class="body">
+          <span class="tag">NEW QUOTE REQUEST</span>
+          <h4>Sarah M. — Tauranga</h4>
+          <p class="msg">"Kitchen tap is leaking underneath the sink — can someone come look this week?"</p>
+          <div class="row">
+            <div><b>Phone</b>021 555 0142</div>
+            <div><b>Suburb</b>Papamoa</div>
+          </div>
+          <div class="row">
+            <div><b>When</b>This week</div>
+            <div><b>Job</b>Leaking tap</div>
+          </div>
+          <div class="reply"><b>AI reply, 9:14am:</b> "Kia ora Sarah — thanks for the details. We can get someone out Thursday morning. Does that work?"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div>14 days free <span>No card to start</span></div>
+    <div>Built in a day <span>Your business, your name</span></div>
+    <div>$149/mo <span>Or $249 with AI follow-up</span></div>
+    <div>No contract <span>Cancel by email</span></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it works</div>
+      <h2>Three steps. You don't touch a thing.</h2>
+      <p>We build it, you share the link, and the enquiries come to you.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>We build your quote page</h3>
+        <p>You get a simple page where customers can tell you about the job and ask for a quote.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Share your link</h3>
+        <p>Put it on your website, Facebook page or Google Business Profile so customers know where to ask for a quote.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Get the job details instantly</h3>
+        <p>Every enquiry goes straight to your inbox and phone, ready for you to price up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What you get</div>
+      <h2>More enquiries answered — without you stopping work.</h2>
+      <p>Designed for tradies who are on the tools all day, not sitting at a desk.</p>
+    </div>
+    <div class="b-grid">
+      <div class="b-card"><h3>Take enquiries after hours</h3><p>Customers can ask for a quote whenever it suits them, even when you've knocked off for the day.</p></div>
+      <div class="b-card"><h3>Spend less time on the phone</h3><p>Get the job details in writing so you know what's involved before you call back.</p></div>
+      <div class="b-card"><h3>Reply while you're on the tools</h3><p>Our optional AI replies to every enquiry in seconds, so customers aren't left waiting.</p></div>
+      <div class="b-card"><h3>Leave the chasing to AI</h3><p>If a customer goes quiet, the AI follows up so you don't have to remember who to chase.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Simple. Start free, pay only if it brings you work.</h2>
+      <p>One job usually covers months of it. Cancel any time by email — no lock-in.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <h3>Starter</h3>
+        <div class="amount">$149<small> /mo</small></div>
+        <p class="desc">Your own quote page, live and working.</p>
+        <ul>
+          <li>Your quote page with your business name</li>
+          <li>Every enquiry goes straight to your inbox &amp; phone</li>
+          <li>Yours only — never sold on to anyone else</li>
+          <li>14 days free first</li>
+        </ul>
+        <div class="foot">No card needed to start</div>
+      </div>
+      <div class="price pop">
+        <div class="badge">Most popular</div>
+        <h3>Managed</h3>
+        <div class="amount">$249<small> /mo</small></div>
+        <p class="desc">Your page plus an AI that answers and chases for you.</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>AI replies to every enquiry in seconds</li>
+          <li>AI follows up with customers who go quiet</li>
+          <li>Weekly summary of enquiries sent to you</li>
+        </ul>
+        <div class="foot">14 days free first</div>
+      </div>
+      <div class="price">
+        <h3>Ads managed</h3>
+        <div class="amount">$450<small> /mo</small></div>
+        <p class="desc">We set up and run your Google Ads too.</p>
+        <ul>
+          <li>Everything in Managed</li>
+          <li>Google Search campaign set up &amp; managed</li>
+          <li>Ad spend paid by you directly to Google</li>
+          <li>Monthly report on leads and cost per lead</li>
+        </ul>
+        <div class="foot">Best for trades ready to grow</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Straight answers.</h2>
+    </div>
+    <details open><summary>How much does LeadsNZ cost?</summary><p>Your first 14 days are free. Then it's $149 a month, or $249 a month with AI follow-up. No contract — cancel by email.</p></details>
+    <details><summary>Do I need a website?</summary><p>No. Your quote page has its own link you can share directly with customers — on Facebook, your Google Business Profile, your ute, anywhere.</p></details>
+    <details><summary>Does the AI price up jobs?</summary><p>No. The AI replies to enquiries and follows up with customers. You decide what to charge.</p></details>
+    <details><summary>What do you do with my customers' details?</summary><p>They come straight to you and no one else. We never sell or share your enquiries.</p></details>
+    <details><summary>Who's LeadsNZ for?</summary><p>NZ plumbers, electricians, roofers, painters, builders and other tradies who want a simpler way to handle quote requests.</p></details>
+  </div>
+</section>
+
+<section class="cta-sec" id="signup">
+  <div class="wrap cta-grid">
+    <div>
+      <div class="eyebrow">Free for 14 days</div>
+      <h2>Want your own quote page?</h2>
+      <p class="lead">Tell us a few details and we'll have your page with your business name on it within a day. If it brings you even one job, it pays for itself several times over. If it doesn't, we leave it — nothing owed.</p>
+      <ul>
+        <li>No card needed to start</li>
+        <li>Your page, your name, yours only</li>
+        <li>No contract — cancel by email</li>
+        <li>NZ owned and run</li>
+      </ul>
+    </div>
+    <form action="https://formsubmit.co/jaidownie2@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="LeadsNZ signup — new free page request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://leadsnz.com/?sent=1">
+      <input type="text" name="_honey" style="display:none">
+      <h3>Get your free quote page</h3>
+      <p class="f-sub">Takes 30 seconds. We'll call or email you back today.</p>
+      <div class="f-row two">
+        <div><label for="name">Your name</label><input id="name" name="name" required placeholder="Jai Downie"></div>
+        <div><label for="business">Business name</label><input id="business" name="business" placeholder="Downie Plumbing"></div>
+      </div>
+      <div class="f-row two">
+        <div><label for="trade">Trade</label>
+          <select id="trade" name="trade" required>
+            <option value="">Choose one…</option>
+            <option>Plumber</option><option>Electrician</option><option>Roofer</option><option>Painter</option>
+            <option>Builder</option><option>Drainlayer</option><option>Landscaper</option><option>Other trade</option>
+          </select>
+        </div>
+        <div><label for="town">Town / city</label><input id="town" name="town" required placeholder="Tauranga"></div>
+      </div>
+      <div class="f-row two">
+        <div><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@yourbusiness.co.nz"></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required placeholder="021 123 4567"></div>
+      </div>
+      <div class="f-row"><div><label for="notes">Anything else? (optional)</label><input id="notes" name="notes" placeholder="Got a website already? Want the AI too?"></div></div>
+      <button class="btn" type="submit">Get my free quote page</button>
+      <p class="f-fine">We'll set up your page and email you the link. No spam, ever.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">LeadsNZ</strong> — quote pages for NZ trades.</div>
+    <div>Questions? <a href="mailto:jaidownie2@gmail.com">jaidownie2@gmail.com</a></div>
+    <div>© 2026 LeadsNZ</div>
+  </div>
+</footer>
+
+</body>
+</html>
