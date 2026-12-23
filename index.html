@@ -9,382 +9,205 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Websites for NZ Tradies | Live in 48 Hours | LeadsNZ</title>
-<meta name="description" content="A mobile-first website for NZ tradies. Get quote requests straight to your phone and inbox. NZ$1,500 one-off, live in 48 hours. No monthly lock-in.">
+<title>LeadsNZ | Websites for NZ Tradies</title>
+<meta name="description" content="A one-page website for your trade. Locals request a quote. Job details hit your phone. NZ$1,500 one-off. Live in 48 hours.">
 <style>
   :root{
-    --bg:#F6F6EF; --ink:#102F26; --lime:#C1F44B; --green:#08734E; --surface:#FFFFFF;
-    --muted:#52675E; --line:#D6DCC9; --r:14px;
+    --black:#0E0E0C; --yellow:#FFE100; --paper:#FFFFFF; --grey:#6B6B63; --line:#E4E4DC; --off:#F3F3EC;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-  h1,h2,h3,h4{font-weight:900;letter-spacing:-.035em;line-height:1.0;margin:0}
+  body{margin:0;background:var(--paper);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:900;letter-spacing:-.04em;line-height:.98;margin:0}
   p{margin:0}
   a{color:inherit}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-  .kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:var(--ink);font-weight:800;font-size:16px;text-decoration:none;padding:16px 26px;border-radius:8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .08s ease, box-shadow .08s ease}
-  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-  .btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--ink)}
-  .btn.ghost:hover{background:var(--ink);color:var(--bg);transform:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--black);font-weight:900;font-size:17px;text-decoration:none;padding:16px 26px;border-radius:6px;border:2px solid var(--black);cursor:pointer;text-transform:uppercase;letter-spacing:.02em}
+  .btn:hover{background:var(--black);color:var(--yellow)}
+  .btn.dark{background:var(--black);color:var(--yellow)}
+  .btn.dark:hover{background:var(--yellow);color:var(--black)}
 
-  /* ---------- nav ---------- */
-  header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--ink)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .logo{font-weight:900;font-size:22px;letter-spacing:-.04em;text-decoration:none}
-  .logo span{background:var(--lime);border:2px solid var(--ink);padding:0 6px;border-radius:6px;margin-left:3px}
-  .nav-links{display:none;gap:26px;font-size:14.5px;font-weight:700}
-  .nav-links a{text-decoration:none}
-  .nav-links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-  @media(min-width:880px){.nav-links{display:flex}}
-  .nav .btn{padding:10px 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+  /* nav */
+  header{position:sticky;top:0;z-index:30;background:var(--black);color:#fff;border-bottom:3px solid var(--yellow)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:900;font-size:21px;letter-spacing:-.03em;text-decoration:none;color:#fff}
+  .logo b{color:var(--yellow)}
+  .nav-right{display:flex;align-items:center;gap:22px}
+  .nav-right a.txt{display:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+  @media(min-width:800px){.nav-right a.txt{display:inline}}
+  .nav .btn{padding:10px 16px;font-size:13px}
 
-  /* ---------- hero ---------- */
-  .hero{padding:54px 0 30px;border-bottom:2px solid var(--ink)}
-  .hero-grid{display:grid;gap:42px;align-items:center}
-  @media(min-width:960px){.hero-grid{grid-template-columns:1.08fr .92fr}}
-  .badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--surface)}
-  .hero h1{font-size:clamp(44px,7.6vw,86px);margin:20px 0 22px}
-  .hero h1 .hl{background:var(--lime);padding:2px 10px 6px;border:2px solid var(--ink);display:inline-block;border-radius:10px;margin-top:6px;line-height:1.08}
-  .hero p.lead{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:540px;margin-bottom:28px}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-top:46px}
-  .stats div{padding:16px 14px 0 0;border-right:1px solid var(--line)}
-  .stats div:last-child{border-right:0}
-  .stats b{display:block;font-size:clamp(20px,2.6vw,30px);font-weight:900;letter-spacing:-.03em}
-  .stats span{font-size:12.5px;color:var(--muted);font-weight:600}
+  /* hero */
+  .hero{background:var(--black);color:#fff;padding:48px 0 0}
+  .hero-grid{display:grid;gap:30px;align-items:end}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:40px}}
+  .hero h1{font-size:clamp(42px,7.4vw,86px);text-transform:uppercase;margin:0 0 18px}
+  .hero h1 span{background:var(--yellow);color:var(--black);padding:0 8px;display:inline-block}
+  .hero p.sub{font-size:clamp(17px,2vw,21px);color:#D8D8D0;max-width:520px;margin-bottom:22px}
+  .hero .price-line{font-weight:900;font-size:18px;color:var(--yellow);text-transform:uppercase;letter-spacing:.02em;margin-bottom:26px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+  .hero-cta .btn.second{background:transparent;color:#fff;border-color:#fff}
+  .hero-cta .btn.second:hover{background:#fff;color:var(--black)}
+  .hero-photo{position:relative;border:3px solid var(--yellow);border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .hero-photo img{display:block;width:100%;height:auto}
+  .hero-photo .cap{position:absolute;left:0;right:0;bottom:0;background:var(--yellow);color:var(--black);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px}
+  .hero-photo .cap a{color:var(--black)}
+  @media(max-width:899px){.hero-photo{max-width:460px}}
 
-  /* phone preview */
-  .preview{background:var(--surface);border:2px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);padding:18px;max-width:420px;margin:0 auto}
-  .preview .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:12px;gap:8px}
-  .preview .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);margin-right:6px}
-  .preview .screen{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--bg)}
-  .preview .sitebar{padding:11px 14px;border-bottom:2px solid var(--ink);font-size:12px;font-weight:800;display:flex;justify-content:space-between}
-  .preview .sitebar i{font-style:normal;color:var(--green)}
-  .preview .page{padding:18px 16px}
-  .preview .ph1{font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:8px 0 10px}
-  .preview .ph1 em{font-style:normal;background:var(--lime);padding:0 4px;border-radius:4px}
-  .preview .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-  .preview .fields div{background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:11px}
-  .preview .fields b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-  .preview .go{margin-top:12px;background:var(--ink);color:var(--lime);text-align:center;font-weight:800;font-size:12.5px;padding:11px;border-radius:8px}
-  .preview .note{margin-top:12px;font-size:11px;color:var(--muted);text-align:center}
-
-  /* ---------- generic section ---------- */
-  section{padding:78px 0}
-  .sec-head{max-width:780px;margin-bottom:46px}
-  .sec-head h2{font-size:clamp(32px,4.6vw,56px);margin:14px 0 14px}
-  .sec-head p{color:var(--muted);font-size:18px;max-width:600px}
-
-  /* problem */
-  .problem{background:var(--ink);color:var(--bg)}
-  .problem .kicker{color:var(--lime)}
-  .problem-grid{display:grid;gap:40px}
-  @media(min-width:920px){.problem-grid{grid-template-columns:1.05fr .95fr;align-items:end}}
-  .problem h2{font-size:clamp(34px,5vw,62px);margin:12px 0 18px}
-  .problem p{color:rgba(246,246,239,.72);font-size:18px;max-width:520px}
-  .problem ol{list-style:none;margin:0;padding:0;counter-reset:p}
-  .problem li{counter-increment:p;display:flex;gap:16px;padding:20px 0;border-top:1px solid rgba(246,246,239,.22);font-size:17px;font-weight:600}
-  .problem li::before{content:"0" counter(p);color:var(--lime);font-weight:900;font-size:14px;letter-spacing:.08em;padding-top:3px}
-
-  /* included */
-  .inc-grid{display:grid;gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-  @media(min-width:820px){.inc-grid{grid-template-columns:1fr 1fr}}
-  .inc{display:flex;gap:18px;padding:26px 18px 26px 0;border-bottom:1px solid var(--line)}
-  @media(min-width:820px){.inc:nth-child(odd){border-right:1px solid var(--line);padding-right:28px}.inc:nth-child(even){padding-left:28px}.inc:nth-last-child(-n+2){border-bottom:0}}
-  .inc .n{flex:0 0 auto;width:34px;height:34px;border:2px solid var(--ink);border-radius:8px;background:var(--lime);display:grid;place-items:center;font-weight:900;font-size:13px}
-  .inc h3{font-size:20px;letter-spacing:-.02em;margin-bottom:5px}
-  .inc p{font-size:15px;color:var(--muted)}
+  /* ticker */
+  .ticker{background:var(--yellow);color:var(--black);border-top:3px solid var(--black);border-bottom:3px solid var(--black);overflow:hidden}
+  .ticker .track{display:flex;gap:0;white-space:nowrap;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.04em;padding:13px 0}
+  .ticker span{padding:0 26px;border-right:2px solid var(--black)}
+  .ticker span:last-child{border-right:0}
 
   /* steps */
-  .steps{display:grid;gap:28px}
-  @media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:34px}}
-  .step{border-top:4px solid var(--ink);padding-top:20px}
-  .step h3{font-size:24px;letter-spacing:-.03em;margin-bottom:10px}
-  .step h3 span{display:block;color:var(--green);font-size:12px;letter-spacing:.14em;margin-bottom:8px}
-  .step p{color:var(--muted);font-size:16px}
+  section{padding:74px 0}
+  .sec-h{font-size:clamp(30px,4.4vw,52px);text-transform:uppercase;margin-bottom:34px}
+  .steps{display:grid;gap:18px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--off);border:2px solid var(--black);border-radius:10px;padding:26px 24px}
+  .step .n{font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1;margin-bottom:10px}
+  .step .n i{font-style:normal;background:var(--yellow);padding:0 6px;border:2px solid var(--black);border-radius:6px;display:inline-block}
+  .step h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+  .step p{color:var(--grey);font-size:16px}
 
-  /* compare */
-  .compare{background:var(--surface);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
-  .tbl th,.tbl td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  .tbl th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
-  .tbl th.us{background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-bottom:0}
-  .tbl td.us{background:var(--lime);font-weight:800;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
-  .tbl tr:last-child td.us{border-bottom:2px solid var(--ink)}
-  .tbl td.label{font-weight:800}
-
-  /* pricing */
-  .price-panel{display:grid;gap:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:8px 8px 0 var(--ink)}
-  @media(min-width:940px){.price-panel{grid-template-columns:1.15fr 1fr 1fr}}
-  .plan{padding:30px 26px;border-bottom:2px solid var(--ink);display:flex;flex-direction:column;position:relative}
-  @media(min-width:940px){.plan{border-bottom:0;border-right:2px solid var(--ink)}.plan:last-child{border-right:0}}
-  .plan.feat{background:var(--lime)}
-  .plan .tag{position:absolute;top:16px;right:16px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;background:var(--bg)}
-  .plan h3{font-size:18px;letter-spacing:.02em;text-transform:uppercase;font-weight:800;margin-bottom:14px}
-  .plan .amt{font-size:clamp(40px,4.6vw,54px);font-weight:900;letter-spacing:-.05em;line-height:1}
-  .plan .per{font-size:14px;font-weight:700;color:var(--muted);margin:4px 0 18px}
-  .plan.feat .per{color:rgba(16,47,38,.7)}
-  .plan ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px;font-size:15px}
-  .plan li{padding-left:24px;position:relative}
-  .plan li::before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;background:var(--ink);border-radius:3px}
-  .plan .foot{margin-top:auto;font-size:13px;font-weight:700;color:var(--muted)}
-  .plan.feat .foot{color:var(--ink)}
-  .plan a.btn{margin-top:18px;background:var(--ink);color:var(--lime);box-shadow:none;border-color:var(--ink)}
-
-  /* guarantee strip */
-  .strip{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--green);color:#fff}
-  .strip .wrap{display:flex;gap:18px;align-items:center;padding:20px 22px;font-size:16px;font-weight:700}
-  .strip b{background:var(--lime);color:var(--ink);padding:4px 10px;border-radius:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  /* price */
+  .price{background:var(--black);color:#fff}
+  .price .wrap{display:grid;gap:36px}
+  @media(min-width:900px){.price .wrap{grid-template-columns:1fr 1fr;align-items:center}}
+  .price .big{font-size:clamp(70px,13vw,150px);font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--yellow)}
+  .price .small{font-size:19px;font-weight:800;text-transform:uppercase;margin-top:6px}
+  .price ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;font-size:18px;font-weight:600}
+  .price li{padding-left:30px;position:relative}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--yellow);font-weight:900}
+  .price .extras{margin-top:24px;color:#C9C9C1;font-size:15px;max-width:460px}
+  .price .btn{margin-top:26px}
 
   /* faq */
-  details{border-top:1px solid var(--ink);padding:20px 0}
-  details:last-of-type{border-bottom:1px solid var(--ink)}
-  summary{font-weight:800;font-size:19px;letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:baseline}
+  .faq{background:var(--off)}
+  .faq details{border-bottom:2px solid var(--black);padding:20px 0}
+  .faq details:first-of-type{border-top:2px solid var(--black)}
+  summary{font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:-.01em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-weight:900;font-size:26px;line-height:1;color:var(--green)}
+  summary::after{content:"+";font-size:26px;line-height:1}
   details[open] summary::after{content:"–"}
-  details p{margin-top:12px;color:var(--muted);font-size:16.5px;max-width:760px}
+  details p{margin-top:10px;color:var(--grey);font-size:16.5px;max-width:720px}
 
-  /* cta + form */
-  .cta{background:var(--ink);color:var(--bg);padding:80px 0}
-  .cta-grid{display:grid;gap:44px}
-  @media(min-width:920px){.cta-grid{grid-template-columns:1fr 1fr;align-items:start}}
-  .cta .kicker{color:var(--lime)}
-  .cta h2{font-size:clamp(34px,5vw,58px);margin:12px 0 18px}
-  .cta p{color:rgba(246,246,239,.75);font-size:18px;max-width:520px}
-  .cta .mail{margin-top:26px;display:inline-block;font-weight:800;color:var(--lime);text-decoration:none;border-bottom:2px solid var(--lime)}
-  form{background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:26px;box-shadow:8px 8px 0 var(--lime)}
-  form h3{font-size:24px;margin-bottom:6px}
-  form p.sub{color:var(--muted);font-size:14.5px;margin-bottom:18px}
-  .f-row{display:grid;gap:12px;margin-bottom:12px}
+  /* cta form */
+  .cta{background:var(--yellow);border-top:3px solid var(--black)}
+  .cta-grid{display:grid;gap:34px}
+  @media(min-width:900px){.cta-grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .cta h2{font-size:clamp(34px,5vw,60px);text-transform:uppercase;margin-bottom:12px}
+  .cta p{font-size:18px;max-width:460px}
+  form{background:var(--paper);border:3px solid var(--black);border-radius:12px;padding:24px;box-shadow:8px 8px 0 var(--black)}
+  form h3{font-size:22px;text-transform:uppercase;margin-bottom:14px}
+  .f-row{display:grid;gap:10px;margin-bottom:10px}
   @media(min-width:560px){.f-row.two{grid-template-columns:1fr 1fr}}
-  label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
-  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff}
+  label{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  input,select{width:100%;font:inherit;font-size:16px;padding:12px 12px;border:2px solid var(--black);border-radius:6px;background:var(--off);color:var(--black)}
+  input:focus,select:focus{outline:none;background:#fff}
   form button{width:100%;margin-top:6px}
-  .fine{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+  .fine{font-size:12.5px;color:var(--grey);margin-top:10px;text-align:center}
 
-  footer{background:var(--bg);padding:30px 0;font-size:14px;border-top:2px solid var(--ink)}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;color:var(--muted)}
-  footer a{color:var(--ink);font-weight:700;text-decoration:none}
-  footer a:hover{text-decoration:underline}
+  footer{background:var(--black);color:#B9B9B1;padding:24px 0;font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  footer a{color:var(--yellow);text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#">Leads<span>NZ</span></a>
-    <nav class="nav-links">
-      <a href="#problem">Why</a>
-      <a href="#included">What you get</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="plumber-tauranga/" target="_blank">Live example ↗</a>
-    </nav>
-    <a class="btn" href="#signup">Get My Website</a>
+    <a class="logo" href="#">Leads<b>NZ</b></a>
+    <div class="nav-right">
+      <a class="txt" href="#how">How it works</a>
+      <a class="txt" href="#price">Price</a>
+      <a class="txt" href="#faq">FAQ</a>
+      <a class="txt" href="plumber-tauranga/" target="_blank">Live example</a>
+      <a class="btn" href="#signup">Get My Website</a>
+    </div>
   </div>
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="badge">NZ OWNED &amp; RUN / BUILT FOR TRADIES</span>
-        <h1>You're on the tools.<br><span class="hl">Your site's on the job.</span></h1>
-        <p class="lead">We build one-page websites for NZ tradies that make it easy for locals to request a quote. Job details land on your phone and in your inbox in seconds.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#signup">Get My Website</a>
-          <a class="btn ghost" href="plumber-tauranga/" target="_blank">See Live Example</a>
-        </div>
-      </div>
-
-      <div class="preview" aria-hidden="true">
-        <div class="top"><span><span class="dot"></span>LIVE EXAMPLE</span><span>leadsnz.com/plumber-tauranga</span></div>
-        <div class="screen">
-          <div class="sitebar"><span>TAURANGA PLUMBER</span><i>QUOTE →</i></div>
-          <div class="page">
-            <div class="kicker" style="font-size:10px">Tauranga · Mount Maunganui · Papamoa</div>
-            <div class="ph1">Need a plumber in <em>Tauranga</em>?</div>
-            <p style="font-size:11.5px;color:var(--muted)">Tell us the job. A local plumber calls you back with a quote.</p>
-            <div class="fields">
-              <div><b>Name</b>Your name</div>
-              <div><b>Phone</b>021 000 0000</div>
-              <div><b>Suburb</b>Papamoa</div>
-              <div><b>Job</b>Leaking tap</div>
-            </div>
-            <div class="go">GET MY QUOTE →</div>
-          </div>
-        </div>
-        <div class="note">This is the actual live page the ads point at.</div>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div><b>48 hrs</b><span>From start to live</span></div>
-      <div><b>NZ$1,500</b><span>One-off website build</span></div>
-      <div><b>Zero</b><span>Monthly lock-in</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="problem" id="problem">
-  <div class="wrap problem-grid">
+  <div class="wrap hero-grid">
     <div>
-      <div class="kicker">The problem</div>
-      <h2>You can't pick up every call.</h2>
-      <p>When you're up a ladder or under a house, answering the phone isn't always an option. Give potential customers another way to tell you about the job.</p>
-    </div>
-    <ol>
-      <li>Show locals what you do and where you work.</li>
-      <li>Let them request a quote without waiting for a call.</li>
-      <li>Get the job details before you call them back.</li>
-    </ol>
-  </div>
-</section>
-
-<section id="included">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">What's in it</div>
-      <h2>One page. Everything a customer needs.</h2>
-    </div>
-    <div class="inc-grid">
-      <div class="inc"><div class="n">01</div><div><h3>Your name and logo</h3><p>A website that puts your business front and centre, not a directory's branding.</p></div></div>
-      <div class="inc"><div class="n">02</div><div><h3>Your actual work</h3><p>Show potential customers what you can do with photos from your own jobs.</p></div></div>
-      <div class="inc"><div class="n">03</div><div><h3>Services at a glance</h3><p>Make it easy for visitors to see whether you do the work they need.</p></div></div>
-      <div class="inc"><div class="n">04</div><div><h3>Your service area</h3><p>Show the towns and suburbs you cover so locals know you're in their area.</p></div></div>
-      <div class="inc"><div class="n">05</div><div><h3>Mobile-first design</h3><p>A page designed for people looking for a tradie on their phone.</p></div></div>
-      <div class="inc"><div class="n">06</div><div><h3>Direct quote requests</h3><p>Job details go straight to your phone and email inbox in seconds.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="how" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">How it works</div>
-      <h2>From a few photos to a live website.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><h3><span>STEP 01</span>Send your details</h3><p>Tell us what you do and where you work. Send through your business name, logo and a few job photos.</p></div>
-      <div class="step"><h3><span>STEP 02</span>We build it</h3><p>We put your work front and centre and set up a quote form that sends enquiries to your phone and inbox.</p></div>
-      <div class="step"><h3><span>STEP 03</span>Go live</h3><p>Your site goes live in 48 hours. Share the link on your ute, business cards or social pages.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="compare" id="compare">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Compare</div>
-      <h2>Build it yourself, go agency or go LeadsNZ?</h2>
-    </div>
-    <div class="tbl-scroll">
-      <table class="tbl">
-        <tr><th></th><th>Build it yourself</th><th>Agency</th><th class="us">LeadsNZ</th></tr>
-        <tr><td class="label">Who builds it</td><td>You do</td><td>Agency team</td><td class="us">We do</td></tr>
-        <tr><td class="label">Build cost</td><td>Tools + your time</td><td>Depends on scope</td><td class="us">NZ$1,500 fixed</td></tr>
-        <tr><td class="label">Time to launch</td><td>Your spare time</td><td>By agreement</td><td class="us">48 hours</td></tr>
-        <tr><td class="label">Quote notifications</td><td>You set them up</td><td>Depends on package</td><td class="us">Phone + email included</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Pricing</div>
-      <h2>One build price. Extras if you want them.</h2>
-      <p>Start with the website. Add ongoing care or Google Ads management if it makes sense for your business.</p>
-    </div>
-    <div class="price-panel">
-      <div class="plan feat">
-        <div class="tag">The website</div>
-        <h3>Website Build</h3>
-        <div class="amt">NZ$1,500</div>
-        <div class="per">one-off</div>
-        <ul>
-          <li>One mobile-first page</li>
-          <li>Your branding, photos and services</li>
-          <li>Quote requests to phone and email</li>
-          <li>Live in 48 hours</li>
-        </ul>
-        <div class="foot">No monthly lock-in</div>
-        <a class="btn" href="#signup">Start my website</a>
-      </div>
-      <div class="plan">
-        <h3>Care Plan</h3>
-        <div class="amt">NZ$99</div>
-        <div class="per">per month</div>
-        <ul>
-          <li>Website hosting</li>
-          <li>Website edits</li>
-          <li>Quote-form monitoring</li>
-          <li>Monthly enquiry count</li>
-        </ul>
-        <div class="foot">Optional ongoing service</div>
-      </div>
-      <div class="plan">
-        <h3>Google Ads</h3>
-        <div class="amt">NZ$450</div>
-        <div class="per">per month</div>
-        <ul>
-          <li>Google Search campaign setup</li>
-          <li>Ongoing campaign management</li>
-          <li>Ads linked to your website</li>
-          <li>Ad spend paid directly to Google</li>
-        </ul>
-        <div class="foot">Optional · Ad spend extra</div>
+      <h1><span>Quote requests.</span><br>Straight to your phone.</h1>
+      <p class="sub">We build you a one-page website. Locals tell you what needs doing. You call them back.</p>
+      <div class="price-line">NZ$1,500 one-off · Live in 48 hours</div>
+      <div class="hero-cta">
+        <a class="btn" href="#signup">Build My Website</a>
+        <a class="btn second" href="#how">How It Works</a>
       </div>
     </div>
+    <div class="hero-photo">
+      <img src="img/hero-tradie.jpg" width="1200" height="900" alt="A New Zealand tradie in a hi-vis vest checking his phone beside his work ute">
+      <div class="cap">Live example → <a href="plumber-tauranga/" target="_blank">leadsnz.com/plumber-tauranga</a></div>
+    </div>
   </div>
 </section>
 
-<div class="strip">
-  <div class="wrap">
-    <b>Straight up</b>
-    <span>The website is a one-off purchase. You don't have to sign up for a monthly plan to get it built.</span>
+<div class="ticker">
+  <div class="track">
+    <span>Built for tradies</span><span>Live in 48hrs</span><span>One-off price</span><span>No monthly lock-in</span><span>NZ owned</span>
   </div>
 </div>
 
-<section id="faq">
+<section id="how">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Questions</div>
-      <h2>Straight answers before you start.</h2>
+    <h2 class="sec-h">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n"><i>1</i></div><h3>We build it</h3><p>Tell us your trade and where you work. We sort the website.</p></div>
+      <div class="step"><div class="n"><i>2</i></div><h3>Locals get in touch</h3><p>They fill in a quick form with the job details.</p></div>
+      <div class="step"><div class="n"><i>3</i></div><h3>You get pinged</h3><p>Job details hit your phone. Call back when you're off the tools.</p></div>
     </div>
-    <details open><summary>What do you need from me?</summary><p>Your business name, logo, job photos, services, service area and the phone number and email address where you want enquiries sent.</p></details>
-    <details><summary>Can I see a real example?</summary><p>Yes. Visit <a href="plumber-tauranga/" target="_blank" style="font-weight:700">leadsnz.com/plumber-tauranga</a> to see a live example of a one-page site for a Tauranga plumber.</p></details>
-    <details><summary>Do I have to pay every month?</summary><p>No. The build is NZ$1,500 one-off. Our NZ$99 monthly care plan is optional and includes hosting, edits and quote-form monitoring.</p></details>
-    <details><summary>Will the website bring in leads on its own?</summary><p>A website gives visitors a way to enquire. How many do depends on traffic, demand and your offer. We don't promise a set number of leads.</p></details>
-    <details><summary>Is Google Ads spend included in the NZ$450?</summary><p>No. NZ$450 per month covers setting up and running your Google Search campaign. You pay your advertising spend directly to Google.</p></details>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div>
+      <h2 class="sec-h" style="margin-bottom:8px">One page.<br>One price.</h2>
+      <div class="big">NZ$1,500</div>
+      <div class="small">One-off · No monthly lock-in</div>
+    </div>
+    <div>
+      <ul>
+        <li>One-page website for your trade</li>
+        <li>Works on phones and computers</li>
+        <li>Quote requests sent to your phone</li>
+        <li>Live in 48 hours</li>
+      </ul>
+      <p class="extras">Optional: NZ$99/mo care plan (hosting + edits). NZ$450/mo Google Ads management. You pay Google for clicks.</p>
+      <a class="btn" href="#signup">Build My Website</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="sec-h">Quick questions</h2>
+    <details open><summary>Do I have to pay monthly?</summary><p>No. The website is a one-off NZ$1,500. Both monthly extras are optional.</p></details>
+    <details><summary>Who's it for?</summary><p>Plumbers, sparkies, roofers, builders and other NZ tradies.</p></details>
+    <details><summary>Do I need Google Ads?</summary><p>No. If you want ads, we can run them for NZ$450/mo. You pay Google for the clicks.</p></details>
   </div>
 </section>
 
 <section class="cta" id="signup">
   <div class="wrap cta-grid">
     <div>
-      <div class="kicker">Let's build it</div>
-      <h2>What's your trade? Where do you work?</h2>
-      <p>Tell us a little about your business and we'll get the ball rolling.</p>
-      <a class="mail" href="mailto:jaidownie2@gmail.com">jaidownie2@gmail.com</a>
+      <h2>Let's get your trade online.</h2>
+      <p>Leave your details and we'll reply with the next steps. Questions? <a href="mailto:jaidownie2@gmail.com" style="font-weight:800">jaidownie2@gmail.com</a></p>
     </div>
     <form action="https://formsubmit.co/jaidownie2@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="LeadsNZ website enquiry — new lead">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://leadsnz.com/?sent=1">
       <input type="text" name="_honey" style="display:none">
-      <h3>Tell us about your business</h3>
-      <p class="sub">Takes 30 seconds. We'll reply with the next steps.</p>
+      <h3>Tell us your details</h3>
       <div class="f-row two">
-        <div><label for="name">Your name</label><input id="name" name="name" required placeholder="Jai Downie"></div>
-        <div><label for="business">Business name</label><input id="business" name="business" placeholder="Downie Plumbing"></div>
+        <div><label for="name">Your name</label><input id="name" name="name" required placeholder="Your name"></div>
+        <div><label for="business">Business name</label><input id="business" name="business" placeholder="Business name"></div>
       </div>
       <div class="f-row two">
         <div><label for="trade">Trade</label>
@@ -395,24 +218,22 @@
             <option>Heat pump installer</option><option>Solar installer</option><option>Other trade</option>
           </select>
         </div>
-        <div><label for="town">Town / city</label><input id="town" name="town" required placeholder="Tauranga"></div>
+        <div><label for="town">Town / city</label><input id="town" name="town" required placeholder="Town or city"></div>
       </div>
       <div class="f-row two">
-        <div><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@yourbusiness.co.nz"></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@business.co.nz"></div>
         <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required placeholder="021 123 4567"></div>
       </div>
-      <div class="f-row"><div><label for="notes">Anything else? (optional)</label><input id="notes" name="notes" placeholder="Got a website already? Want the care plan or Google Ads too?"></div></div>
-      <button class="btn" type="submit">Send My Details</button>
-      <p class="fine">We'll email you back to sort the details. No spam, ever.</p>
+      <button class="btn dark" type="submit">Send My Details</button>
+      <p class="fine">No spam, ever.</p>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><strong style="color:var(--ink)">LeadsNZ</strong> — Websites for NZ tradies. NZ owned &amp; run. Sole trader.</div>
+    <div><strong style="color:#fff">LeadsNZ</strong> — websites for NZ tradies. NZ owned &amp; run. Sole trader.</div>
     <div><a href="plumber-tauranga/" target="_blank">Live example</a> · <a href="mailto:jaidownie2@gmail.com">jaidownie2@gmail.com</a></div>
-    <div>© 2026 LeadsNZ</div>
   </div>
 </footer>
 

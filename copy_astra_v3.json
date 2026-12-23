@@ -1,0 +1,61 @@
+{
+ "title": "LeadsNZ | Websites for NZ Tradies",
+ "meta": "A one-page website for your trade. Locals request a quote. Job details hit your phone. NZ$1,500 one-off. Live in 48 hours.",
+ "nav_cta": "Get My Website",
+ "hero_h1": "Quote requests. Straight to your phone.",
+ "hero_sub": "We build you a one-page website. Locals tell you what needs doing. You call them back.",
+ "hero_price": "NZ$1,500 one-off. Live in 48 hours.",
+ "hero_cta": "Build My Website",
+ "hero_cta2": "How It Works",
+ "ticker": [
+  "Built for tradies",
+  "Live in 48hrs",
+  "One-off price",
+  "No monthly lock-in"
+ ],
+ "three_h2": "How it works",
+ "three": [
+  {
+   "title": "We build it",
+   "text": "Tell us your trade and where you work. We sort the website."
+  },
+  {
+   "title": "Locals get in touch",
+   "text": "They fill in a quick form with the job details."
+  },
+  {
+   "title": "You get pinged",
+   "text": "Job details hit your phone. Call back when you're off the tools."
+  }
+ ],
+ "price_h2": "One page. One price.",
+ "price_big": "NZ$1,500",
+ "price_small": "One-off. No monthly lock-in.",
+ "price_list": [
+  "One-page website for your trade",
+  "Works on phones and computers",
+  "Quote requests sent to your phone",
+  "Live in 48 hours"
+ ],
+ "price_extras": "Optional: NZ$99/mo care plan (hosting + edits). NZ$450/mo Google Ads management. You pay Google for clicks.",
+ "faq_h2": "Quick questions",
+ "faq": [
+  {
+   "q": "Do I have to pay monthly?",
+   "a": "No. The website is a one-off NZ$1,500. Both monthly extras are optional."
+  },
+  {
+   "q": "Who's it for?",
+   "a": "Plumbers, sparkies, roofers, builders and other NZ tradies."
+  },
+  {
+   "q": "Do I need Google Ads?",
+   "a": "No. If you want ads, we can run them for NZ$450/mo. You pay Google for the clicks."
+  }
+ ],
+ "cta_h2": "Let's get your trade online.",
+ "cta_p": "Tell us what you do and where you work. We'll give you a bell.",
+ "form_title": "Your details",
+ "form_button": "Give Me A Bell",
+ "footer": "LeadsNZ | Websites for NZ tradies"
+}
