@@ -1,0 +1,139 @@
+{
+ "title": "One-Page Websites for NZ Tradies | LeadsNZ",
+ "meta": "Get a one-page website that sends quote requests straight to your inbox and phone. Built for NZ tradies. NZ$1,500 one-off, no monthly lock-in.",
+ "eyebrow": "Built for tradies across New Zealand",
+ "h1": "A website that brings quote requests straight to your phone",
+ "sub": "We build you a one-page website designed to turn local searchers into quote requests. Job details land in your inbox and on your phone in seconds.",
+ "note": "NZ$1,500 one-off. Optional $99/mo care plan. No lock-in.",
+ "cta_primary": "Get my website",
+ "strip": [
+  {
+   "big": "NZ$1,500",
+   "small": "One-off build cost"
+  },
+  {
+   "big": "48 hours",
+   "small": "To go live"
+  },
+  {
+   "big": "One page",
+   "small": "Built for mobile"
+  },
+  {
+   "big": "No lock-in",
+   "small": "Monthly plans are optional"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Tell us about your trade",
+   "text": "Send us your business name, logo, photos, services and the areas you cover."
+  },
+  {
+   "title": "We build your page",
+   "text": "We put your business front and centre, set up your quote form and get your page live in 48 hours."
+  },
+  {
+   "title": "Get quote requests",
+   "text": "When someone fills in your form, their job details go straight to your inbox and phone."
+  }
+ ],
+ "benefits": [
+  {
+   "title": "Your name on the page",
+   "text": "Your logo, your photos and your service area. Locals can see who they're getting in touch with."
+  },
+  {
+   "title": "Easy to use on mobile",
+   "text": "A fast page that makes it easy to check your services and request a quote from a phone."
+  },
+  {
+   "title": "Job details in seconds",
+   "text": "Get each quote request in your inbox and on your phone, even when you're out on site."
+  },
+  {
+   "title": "No monthly commitment",
+   "text": "Pay once for the build. Add ongoing website care or Google Ads management if you need it."
+  }
+ ],
+ "pricing_head": "One build price. Two optional extras.",
+ "pricing_sub": "Start with your website. Add a care plan or Google Ads management when it suits your business.",
+ "pricing": [
+  {
+   "name": "Website build",
+   "price": "NZ$1,500",
+   "period": "one-off",
+   "desc": "A one-page website built around getting quote requests.",
+   "features": [
+    "Fast, mobile-first page",
+    "Your logo, photos and service area",
+    "Quote requests to your inbox and phone",
+    "Live in 48 hours"
+   ],
+   "foot": "No monthly lock-in",
+   "popular": false
+  },
+  {
+   "name": "Care plan",
+   "price": "NZ$99",
+   "period": "per month",
+   "desc": "We look after your website while you're on the tools.",
+   "features": [
+    "Website hosting",
+    "Edits to your page",
+    "Quote form monitoring",
+    "Monthly enquiry count"
+   ],
+   "foot": "Optional. No lock-in.",
+   "popular": true
+  },
+  {
+   "name": "Google Ads managed",
+   "price": "NZ$450",
+   "period": "per month",
+   "desc": "We set up and run your Google Search campaign.",
+   "features": [
+    "Google Search campaign setup",
+    "Ads for your trade",
+    "Targeting for your service area",
+    "Ongoing campaign management"
+   ],
+   "foot": "Pay ad spend directly to Google",
+   "popular": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I see a live example?",
+   "a": "Yes. Have a look at leadsnz.com/plumber-tauranga to see how the page and quote form work for a Tauranga plumber."
+  },
+  {
+   "q": "What do you need to get started?",
+   "a": "Your business name, logo, a few photos, the services you offer, the areas you cover and where to send quote requests."
+  },
+  {
+   "q": "How do I get quote requests?",
+   "a": "When someone submits your quote form, their contact details and job information land in your inbox and on your phone in seconds."
+  },
+  {
+   "q": "Do I have to pay a monthly fee?",
+   "a": "No. The build is a one-off NZ$1,500. The NZ$99 monthly care plan and Google Ads management are both optional."
+  },
+  {
+   "q": "Does the Google Ads fee include ad spend?",
+   "a": "No. NZ$450 a month covers campaign setup and management. You pay your ad spend directly to Google."
+  }
+ ],
+ "cta_eyebrow": "Let's get your business online",
+ "cta_h2": "Ready for a website that takes quote requests?",
+ "cta_lead": "Tell us what you do and where you work. We'll get in touch to talk through your page and what we need to get it live.",
+ "cta_points": [
+  "NZ$1,500 one-off build",
+  "Live in 48 hours",
+  "Quote requests to your inbox and phone",
+  "No monthly lock-in"
+ ],
+ "form_title": "Tell us about your business",
+ "form_sub": "Leave your details, trade and service area so we can get in touch.",
+ "form_button": "Get my website started"
+}
