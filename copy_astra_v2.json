@@ -1,0 +1,199 @@
+{
+ "palette": {
+  "bg": "#F6F6EF",
+  "ink": "#102F26",
+  "accent": "#C1F44B",
+  "accent2": "#08734E",
+  "surface": "#FFFFFF",
+  "muted": "#52675E"
+ },
+ "style_notes": "Use a warm off-white editorial canvas, oversized left-aligned condensed headings with deep-green accent lines, a split hero with a large live-site phone preview, acid-lime buttons with dark text, horizontal numbered steps, thin ruled lists and a bold lime price panel that stacks neatly on mobile.",
+ "title": "Websites for NZ Tradies | Live in 48 Hours | LeadsNZ",
+ "meta": "A mobile-first website for NZ tradies. Get quote requests straight to your phone and inbox. NZ$1,500 one-off, live in 48 hours. No monthly lock-in.",
+ "nav_cta": "Get My Website",
+ "hero_badge": "NZ OWNED & RUN  /  BUILT FOR TRADIES",
+ "hero_h1_a": "You're on the tools.",
+ "hero_h1_b": "Your site's on the job.",
+ "hero_p": "We build one-page websites for NZ tradies that make it easy for locals to request a quote. Job details land on your phone and in your inbox in seconds.",
+ "hero_cta_primary": "Get My Website",
+ "hero_cta_secondary": "See Live Example",
+ "hero_stats": [
+  {
+   "num": "48 hrs",
+   "label": "From start to live"
+  },
+  {
+   "num": "NZ$1,500",
+   "label": "One-off website build"
+  },
+  {
+   "num": "Zero",
+   "label": "Monthly lock-in"
+  }
+ ],
+ "problem_h2": "You can't pick up every call.",
+ "problem_p": "When you're up a ladder or under a house, answering the phone isn't always an option. Give potential customers another way to tell you about the job.",
+ "problem_points": [
+  "Show locals what you do and where you work.",
+  "Let them request a quote without waiting for a call.",
+  "Get the job details before you call them back."
+ ],
+ "steps_h2": "From a few photos to a live website.",
+ "steps": [
+  {
+   "title": "01 / Send your details",
+   "text": "Tell us what you do and where you work. Send through your business name, logo and a few job photos."
+  },
+  {
+   "title": "02 / We build it",
+   "text": "We put your work front and centre and set up a quote form that sends enquiries to your phone and inbox."
+  },
+  {
+   "title": "03 / Go live",
+   "text": "Your site goes live in 48 hours. Share the link on your ute, business cards or social pages."
+  }
+ ],
+ "included_h2": "One page. Everything a customer needs.",
+ "included": [
+  {
+   "title": "Your name and logo",
+   "text": "A website that puts your business front and centre, not a directory's branding."
+  },
+  {
+   "title": "Your actual work",
+   "text": "Show potential customers what you can do with photos from your own jobs."
+  },
+  {
+   "title": "Services at a glance",
+   "text": "Make it easy for visitors to see whether you do the work they need."
+  },
+  {
+   "title": "Your service area",
+   "text": "Show the towns and suburbs you cover so locals know you're in their area."
+  },
+  {
+   "title": "Mobile-first design",
+   "text": "A page designed for people looking for a tradie on their phone."
+  },
+  {
+   "title": "Direct quote requests",
+   "text": "Job details go straight to your phone and email inbox in seconds."
+  }
+ ],
+ "compare_h2": "Build it yourself, go agency or go LeadsNZ?",
+ "compare_rows": [
+  {
+   "label": "Who builds it",
+   "diy": "You do",
+   "agency": "Agency team",
+   "us": "We do"
+  },
+  {
+   "label": "Build cost",
+   "diy": "Tools + your time",
+   "agency": "Depends on scope",
+   "us": "NZ$1,500 fixed"
+  },
+  {
+   "label": "Time to launch",
+   "diy": "Your spare time",
+   "agency": "By agreement",
+   "us": "48 hours"
+  },
+  {
+   "label": "Quote notifications",
+   "diy": "You set them up",
+   "agency": "Depends on package",
+   "us": "Phone + email included"
+  }
+ ],
+ "pricing_h2": "One build price. Extras if you want them.",
+ "pricing_p": "Start with the website. Add ongoing care or Google Ads management if it makes sense for your business.",
+ "pricing": [
+  {
+   "name": "Website Build",
+   "price": "NZ$1,500",
+   "period": "one-off",
+   "desc": "A website built around your trade and your service area.",
+   "features": [
+    "One mobile-first page",
+    "Your branding, photos and services",
+    "Quote requests to phone and email",
+    "Live in 48 hours"
+   ],
+   "foot": "No monthly lock-in",
+   "featured": true
+  },
+  {
+   "name": "Care Plan",
+   "price": "NZ$99",
+   "period": "per month",
+   "desc": "Leave the day-to-day website upkeep to us.",
+   "features": [
+    "Website hosting",
+    "Website edits",
+    "Quote-form monitoring",
+    "Monthly enquiry count"
+   ],
+   "foot": "Optional ongoing service",
+   "featured": false
+  },
+  {
+   "name": "Google Ads",
+   "price": "NZ$450",
+   "period": "per month",
+   "desc": "Get your business in front of people searching your trade.",
+   "features": [
+    "Google Search campaign setup",
+    "Ongoing campaign management",
+    "Ads linked to your website",
+    "Ad spend paid directly to Google"
+   ],
+   "foot": "Optional \u00b7 Ad spend extra",
+   "featured": false
+  }
+ ],
+ "guarantee": "The website is a one-off purchase. You don't have to sign up for a monthly plan to get it built.",
+ "faq_h2": "Straight answers before you start.",
+ "faq": [
+  {
+   "q": "What do you need from me?",
+   "a": "Your business name, logo, job photos, services, service area and the phone number and email address where you want enquiries sent."
+  },
+  {
+   "q": "Can I see a real example?",
+   "a": "Yes. Visit leadsnz.com/plumber-tauranga to see a live example of a one-page site for a Tauranga plumber."
+  },
+  {
+   "q": "Do I have to pay every month?",
+   "a": "No. The build is NZ$1,500 one-off. Our NZ$99 monthly care plan is optional and includes hosting, edits and quote-form monitoring."
+  },
+  {
+   "q": "Will the website bring in leads on its own?",
+   "a": "A website gives visitors a way to enquire. How many do depends on traffic, demand and your offer. We don't promise a set number of leads."
+  },
+  {
+   "q": "Is Google Ads spend included in the NZ$450?",
+   "a": "No. NZ$450 per month covers setting up and running your Google Search campaign. You pay your advertising spend directly to Google."
+  }
+ ],
+ "cta_h2": "What's your trade? Where do you work?",
+ "cta_p": "Tell us a little about your business and we'll get the ball rolling. Prefer email? Get in touch at jaidownie2@gmail.com.",
+ "form_title": "Tell us about your business",
+ "form_button": "Send My Details",
+ "footer_tagline": "Websites for NZ tradies. NZ owned & run. Sole trader.",
+ "section_order": [
+  "nav",
+  "hero",
+  "hero_stats",
+  "problem",
+  "included",
+  "steps",
+  "compare",
+  "pricing",
+  "guarantee",
+  "faq",
+  "cta",
+  "footer"
+ ]
+}
