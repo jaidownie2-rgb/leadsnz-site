@@ -120,11 +120,7 @@
     <div class="formcard" id="quote">
       <h2>Get a plumber quote</h2>
       <p class="f-sub">Takes 60 seconds. A local plumber will call you back.</p>
-      <form action="https://formsubmit.co/jaidownie2@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Tauranga plumber lead — new quote request">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://leadsnz.com/plumber-tauranga/?sent=1">
-        <input type="text" name="_honey" style="display:none">
+      <form id="lnz-quote-form">
         <div class="f-row two">
           <div><label for="name">Your name</label><input id="name" name="name" required placeholder="First + last name"></div>
           <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required placeholder="021 123 4567"></div>
@@ -168,6 +164,10 @@
         <button class="btn" type="submit">Get my plumber quote →</button>
         <p class="f-fine">We only pass your details to the plumber who will call you. No spam, ever.</p>
       </form>
+      <div id="lnz-thanks" style="display:none">
+        <h2>Got it — thanks.</h2>
+        <p class="f-sub" style="margin-top:8px">A local Tauranga plumber will call you back shortly. If it's urgent, keep your phone handy.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -254,7 +254,29 @@
 </footer>
 
 <script>
-document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead'});});});
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbxqOsyppylIR69_JPg7Iq-Z7v8DuyEKEHhS_Fn2ZCGb83LoTr92H4InvXK1Xjva9MFo2Q/exec';
+  var f=document.getElementById('lnz-quote-form');
+  if(!f) return;
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!f.reportValidity()) return;
+    var btn=f.querySelector('button[type=submit]'), orig=btn.innerHTML;
+    var data={client:'leadsnz',form:'plumber-tauranga',source:location.href};
+    new FormData(f).forEach(function(v,k){ data[k]=String(v); });
+    btn.disabled=true; btn.textContent='Sending…';
+    function done(){
+      window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'generate_lead'});
+      f.style.display='none'; document.getElementById('lnz-thanks').style.display='block';
+    }
+    function fail(){ btn.disabled=false; btn.innerHTML=orig; alert('Sorry, that didn\'t send. Please try again or email jaidownie2@gmail.com'); }
+    var payload=JSON.stringify(data);
+    fetch(API,{method:'POST',body:payload})
+      .then(function(r){return r.text();})
+      .then(function(t){ if(t.indexOf('"success":true')>-1){ done(); } else { fetch(API,{method:'POST',mode:'no-cors',body:payload}).then(done).catch(fail); } })
+      .catch(function(){ fetch(API,{method:'POST',mode:'no-cors',body:payload}).then(done).catch(fail); });
+  });
+})();
 </script>
 </body>
 </html>

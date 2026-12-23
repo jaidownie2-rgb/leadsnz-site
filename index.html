@@ -239,11 +239,7 @@
       <h2>Ready for your new website?</h2>
       <p class="lead">Tell us a little about your business and we'll get in touch to discuss the next steps.</p>
     </div>
-    <form action="https://formsubmit.co/jaidownie2@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="LeadsNZ website enquiry — new lead">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://leadsnz.com/?sent=1">
-      <input type="text" name="_honey" style="display:none">
+    <form id="lnz-form">
       <h3>Your business details</h3>
       <div class="f-row two">
         <div><label for="name">Your name</label><input id="name" name="name" required placeholder="Your name"></div>
@@ -267,6 +263,11 @@
       <button class="btn" type="submit">Send enquiry</button>
       <p class="fine">No spam, ever.</p>
     </form>
+    <div id="lnz-thanks" style="display:none;padding:8px 0">
+      <h3>Thanks — we got it.</h3>
+      <p style="margin-top:8px">We'll be in touch within a few hours with the next steps for your website.</p>
+      <p style="margin-top:8px;font-size:14px">In a hurry? Email <a href="mailto:jaidownie2@gmail.com" style="color:var(--orange)">jaidownie2@gmail.com</a></p>
+    </div>
   </div>
 </section>
 
@@ -278,7 +279,29 @@
 </footer>
 
 <script>
-document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead'});});});
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbxqOsyppylIR69_JPg7Iq-Z7v8DuyEKEHhS_Fn2ZCGb83LoTr92H4InvXK1Xjva9MFo2Q/exec';
+  var f=document.getElementById('lnz-form');
+  if(!f) return;
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!f.reportValidity()) return;
+    var btn=f.querySelector('button[type=submit]'), orig=btn.innerHTML;
+    var data={client:'leadsnz',form:'leadsnz-main',source:location.href};
+    new FormData(f).forEach(function(v,k){ data[k]=String(v); });
+    btn.disabled=true; btn.textContent='Sending…';
+    function done(){
+      window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'generate_lead'});
+      f.style.display='none'; document.getElementById('lnz-thanks').style.display='block';
+    }
+    function fail(){ btn.disabled=false; btn.innerHTML=orig; alert('Sorry, that didn\'t send. Please try again or email jaidownie2@gmail.com'); }
+    var payload=JSON.stringify(data);
+    fetch(API,{method:'POST',body:payload})
+      .then(function(r){return r.text();})
+      .then(function(t){ if(t.indexOf('"success":true')>-1){ done(); } else { fetch(API,{method:'POST',mode:'no-cors',body:payload}).then(done).catch(fail); } })
+      .catch(function(){ fetch(API,{method:'POST',mode:'no-cors',body:payload}).then(done).catch(fail); });
+  });
+})();
 </script>
 </body>
 </html>
