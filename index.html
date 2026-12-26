@@ -240,6 +240,8 @@
       <p class="lead">Tell us a little about your business and we'll get in touch to discuss the next steps.</p>
     </div>
     <form id="lnz-form">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+      
       <h3>Your business details</h3>
       <div class="f-row two">
         <div><label for="name">Your name</label><input id="name" name="name" required placeholder="Your name"></div>
@@ -289,6 +291,7 @@
     var btn=f.querySelector('button[type=submit]'), orig=btn.innerHTML;
     var data={client:'leadsnz',form:'leadsnz-main',source:location.href};
     new FormData(f).forEach(function(v,k){ data[k]=String(v); });
+    if((data.website||'').trim()){ done(); return; }
     btn.disabled=true; btn.textContent='Sending…';
     function done(){
       window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'generate_lead'});
